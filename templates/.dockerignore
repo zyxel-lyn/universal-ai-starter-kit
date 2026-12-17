@@ -1,0 +1,30 @@
+# Template .dockerignore (08_PRODUCTION_OPERATIONS.md bagian 4.2).
+# Tujuan: konteks build kecil dan tidak ada rahasia yang masuk image.
+# Sesuaikan dengan stack; hapus baris yang justru dibutuhkan saat build.
+
+.git
+.gitignore
+.github
+
+node_modules
+dist
+build
+coverage
+
+# Rahasia tidak pernah masuk image, bahkan bila nanti dihapus di layer lain.
+.env
+.env.*
+!.env.example
+
+*.log
+logs
+tmp
+storage
+vendor
+
+docs
+*.md
+
+.DS_Store
+Thumbs.db
+database/*.sqlite

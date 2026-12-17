@@ -1,0 +1,89 @@
+# Template CI/CD (GitHub Actions).
+# Salin ke .github/workflows/ci.yml lalu sesuaikan.
+# Aturan: 08_PRODUCTION_OPERATIONS.md bagian 4.1.
+#
+# Perintah lint/test/build di bawah adalah placeholder untuk stack Node.
+# Ganti dengan perintah project; jangan biarkan job hijau karena perintahnya tidak ada.
+# Deploy sengaja dikomentari: job deploy hanya boleh ada bila targetnya nyata.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE_NAME: app
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint --if-present
+      - run: npm run typecheck --if-present
+      - run: npm test --if-present
+
+  build-image:
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build image
+        run: docker build --tag "$IMAGE_NAME:$GITHUB_SHA" .
+      - name: Scan image
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+      - name: Simpan artefak image
+        run: docker save "$IMAGE_NAME:$GITHUB_SHA" | gzip > image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-${{ github.sha }}
+          path: image.tar.gz
+          retention-days: 14
+
+  # Deploy hanya setelah target nyata ada. Jangan aktifkan job yang
+  # berpura-pura deploy lalu mencetak "sukses".
+  #
+  # deploy-staging:
+  #   needs: build-image
+  #   runs-on: ubuntu-latest
+  #   environment: staging        # secret disimpan di environment, bukan di file ini
+  #   steps:
+  #     - name: Ambil artefak
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: image-${{ github.sha }}
+  #     - name: Deploy
+  #       run: ./deploy.sh staging     # harus gagal bila gagal, bukan menelan error
+  #     - name: Smoke test
+  #       run: ./smoke.sh https://staging.example.com
+  #
+  # deploy-production:
+  #   needs: deploy-staging
+  #   runs-on: ubuntu-latest
+  #   environment: production      # wajib approval manual di Settings > Environments
+  #   steps:
+  #     - name: Deploy
+  #       run: ./deploy.sh production
+  #     - name: Smoke test
+  #       run: ./smoke.sh https://example.com

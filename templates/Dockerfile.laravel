@@ -1,0 +1,67 @@
+# syntax=docker/dockerfile:1
+# Template image produksi untuk Laravel.
+# Aturan: 08_PRODUCTION_OPERATIONS.md bagian 4.2.
+# Simpan file ini dengan line ending LF.
+#
+# Wajib disesuaikan:
+#   - versi PHP dan ekstensi (pdo_mysql, pdo_pgsql, gd/imagick, intl, bcmath, ...)
+#   - perintah migrate: JANGAN otomatis di entrypoint tanpa keputusan sadar
+#     (08 bagian 4.1: migration adalah langkah deploy tersendiri)
+#
+# Asumsi: build context adalah root project Laravel (ada composer.json).
+
+ARG PHP_VERSION=8.3
+
+# ---------- dependency PHP ----------
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+# --no-scripts: script composer tidak dijalankan saat vendor di-download.
+RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader
+
+# ---------- aset frontend ----------
+FROM node:22-bookworm-slim AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY resources ./resources
+COPY vite.config.* ./
+COPY public ./public
+RUN npm run build
+
+# ---------- runtime ----------
+FROM php:${PHP_VERSION}-fpm-alpine AS runtime
+
+# Install hanya ekstensi yang benar-benar dipakai. Daftar contoh; sesuaikan.
+RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS \
+    libpng-dev oniguruma-dev libzip-dev icu-dev \
+    && docker-php-ext-install -j"$(nproc)" pdo_mysql mbstring gd zip intl bcmath opcache \
+    && apk del .build-deps
+
+# Batasi upload sesuai batas proxy (08 bagian 5.10).
+COPY docker/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
+
+WORKDIR /var/www/html
+
+COPY --from=vendor /app/vendor ./vendor
+COPY . .
+COPY --from=assets /app/public/build ./public/build
+
+# Cache konfigurasi dibuat SAAT BUILD dari file yang ikut ke image.
+# Rahasia tetap dari environment runtime, bukan dari file .env yang dibakar.
+# config:cache akan GAGAL bila ada env() yang dipanggil di luar folder config,
+# dan kegagalan itu memang harus diperbaiki, bukan dilewati.
+RUN php artisan config:cache \
+    && php artisan route:cache \
+    && php artisan view:cache \
+    && chown -R www-data:www-data storage bootstrap/cache
+
+# Jalankan sebagai user non-root bawaan image php-fpm.
+USER www-data
+
+EXPOSE 9000
+
+# php-fpm tidak punya endpoint HTTP sendiri; health check dilakukan
+# oleh reverse proxy terhadap /health/ready milik aplikasi (08 bagian 4.6).
+# Bila container ini juga menjalankan nginx, tambahkan healthcheck HTTP di sini.
+CMD ["php-fpm"]

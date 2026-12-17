@@ -1,0 +1,52 @@
+# syntax=docker/dockerfile:1
+# Template image produksi untuk CodeIgniter 3 / PHP murni di atas Apache.
+# Aturan: 08_PRODUCTION_OPERATIONS.md bagian 4.2.
+# Simpan file ini dengan line ending LF.
+#
+# Wajib disesuaikan:
+#   - versi PHP dan ekstensi (pdo_mysql, gd, intl, ...)
+#   - DOCUMENT_ROOT: pada CI3 folder `index.php` bisa di root atau di `public/`.
+#     Jika di root, Apache melayani dari /var/www/html dan file aplikasi harus
+#     diblokir lewat .htaccess. Pola yang lebih aman adalah memindahkannya ke public/.
+#   - kredensial database: TIDAK di file ini, tapi di environment runtime
+#     (08 bagian 10). File application/config/database.php harus membaca getenv().
+
+ARG PHP_VERSION=8.3
+
+# ---------- dependency composer (bila CI3 memakai composer) ----------
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader
+
+# ---------- runtime ----------
+FROM php:${PHP_VERSION}-apache
+
+RUN docker-php-ext-install -j"$(nproc)" pdo_mysql mysqli gd intl opcache \
+    && a2enmod rewrite headers expires \
+    && rm -rf /var/www/html
+
+# Batasi upload sesuai batas proxy (08 bagian 5.10).
+COPY docker/php-production.ini /usr/local/etc/php/conf.d/zz-production.ini
+
+WORKDIR /var/www/html
+
+COPY --from=vendor /app/vendor ./vendor
+COPY . .
+
+# Apache hanya boleh melihat folder publik bila project memakai public/.
+# Untuk struktur public/, arahkan DocumentRoot dan tetap kirim folder aplikasi.
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
+    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
+    && chown -R www-data:www-data /var/www/html/writable 2>/dev/null || true
+
+# Cegah kebocoran file konfigurasi bila DocumentRoot meleset.
+COPY docker/apache-deny.conf /etc/apache2/conf-available/deny-internal.conf
+RUN a2enconf deny-internal
+
+USER www-data
+EXPOSE 80
+
+HEALTHCHECK --interval=30s --timeout=3s --start-period=20s --retries=3 \
+  CMD curl -fsS http://127.0.0.1/health/live || exit 1
