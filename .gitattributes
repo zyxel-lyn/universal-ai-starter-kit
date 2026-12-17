@@ -1,0 +1,20 @@
+# Normalisasi line ending.
+# Konvensi pack: dokumen Markdown CRLF, konfigurasi yang dieksekusi LF.
+# Tanpa file ini, core.autocrlf=true di mesin Windows mengubah template
+# menjadi CRLF saat checkout, dan Dockerfile/nginx/CI bisa gagal di container Linux.
+
+* text=auto
+
+# Dokumen: CRLF (sesuai isi repository saat ini).
+*.md text eol=crlf
+
+# Konfigurasi deployable: wajib LF.
+templates/Dockerfile text eol=lf
+templates/Dockerfile.* text eol=lf
+templates/ci.yml text eol=lf
+templates/nginx.conf text eol=lf
+templates/.dockerignore text eol=lf
+templates/.env.example text eol=lf
+templates/docker/* text eol=lf
+scripts/*.mjs text eol=lf
+scripts/*.py text eol=lf
