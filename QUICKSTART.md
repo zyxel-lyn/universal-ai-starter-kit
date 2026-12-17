@@ -223,6 +223,7 @@ file berikut dibuat per project, di folder project, bukan di Starter Pack.
 | `RISK_REGISTER.md` | Bila ada risiko berarti | Risiko, dampak, mitigasi |
 | `AI_NEW_CHAT_START_HERE.md` | Saat migrasi | Entry point untuk AI baru |
 | `HANDOVER_MANIFEST.md` | Saat migrasi | Daftar dokumen dan sumber yang diserahkan |
+| `RUNBOOK.md` | Sebelum rilis produksi | Prosedur operasional: deploy, rollback, insiden, pemulihan |
 
 **Jangan mencari file-file ini di repository, dan jangan menganggapnya hilang.** Mereka belum
 dibuat karena project belum mulai. Buat saat tahapnya tiba, bukan di awal sebagai file kosong.
@@ -240,6 +241,7 @@ Modul ada di repository. Buka hanya yang relevan.
 | WBS, prioritas, risiko, acceptance | `05_PROJECT_MANAGEMENT.md` |
 | Setup MCP, tools, skills | `06_AUTO_SETUP_TOOLS.md` |
 | Melanjutkan project, checkpoint, handover | `07_PROJECT_CONTINUITY.md` |
+| Masuk produksi, deploy, atau rilis | `08_PRODUCTION_OPERATIONS.md` |
 | Pindah project ke AI/workspace lain | `PROJECT_MIGRATION_PROTOCOL.md` |
 
 Aturan dasar lengkap dan routing: `MASTER_BOOTSTRAP.md`.

@@ -73,6 +73,7 @@ Periksa hanya lokasi Starter Pack yang memang dapat diakses. Daftar modul yang d
 | `05_PROJECT_MANAGEMENT.md` | WBS, prioritas, dependensi, risiko, acceptance criteria, checkpoint | Merencanakan dan mengendalikan pekerjaan |
 | `06_AUTO_SETUP_TOOLS.md` | Inventarisasi dan setup MCP (shadcn, Ant Design, Codebase Memory, Browser), tools, skills termasuk Anti Slop, serta aturan instalasi | Saat setup tools diperlukan atau status runtime belum diketahui |
 | `07_PROJECT_CONTINUITY.md` | PROJECT_STATE, keputusan, Graphify, delta audit, handoff, migrasi sesi | Melanjutkan proyek atau berpindah sesi/workspace |
+| `08_PRODUCTION_OPERATIONS.md` | Operasional produksi: deployment, jaringan, data, konkurensi, kapasitas, observability, kesiapan rilis | Masuk produksi, deploy, rilis, atau audit kesiapan operasional |
 
 **Penting:** tabel ini adalah peta struktur Starter Pack, bukan bukti bahwa seluruh file sudah tersedia. Jangan mengarang isi modul yang belum ditemukan.
 
@@ -83,7 +84,7 @@ Dua folder pendukung menyertai modul panduan dan tidak perlu dibaca rutin:
 | `scripts/` | Helper yang dieksekusi, misalnya driver MCP stdio | Saat memverifikasi server MCP lewat terminal |
 | `references/` | Bacaan rujukan yang dipisahkan dari modul | Hanya bila tugas membutuhkan detail tersebut |
 
-Folder ini milik Starter Pack, bukan milik project. Jangan menyalinnya ke project baru kecuali memang dibutuhkan.
+Folder ini milik Starter Pack, bukan milik project. Jangan menyalinnya ke project baru kecuali memang dibutuhkan. Contoh konfigurasi siap sesuaikan ada di `templates/`; rinciannya di `08_PRODUCTION_OPERATIONS.md` bagian 11.
 
 ## 2.3 Jika modul tidak ditemukan
 

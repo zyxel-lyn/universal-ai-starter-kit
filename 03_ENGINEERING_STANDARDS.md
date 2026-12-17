@@ -409,6 +409,8 @@ Sistem harus memiliki perilaku yang masuk akal ketika layanan eksternal lambat a
 
 Untuk project yang akan digunakan secara nyata, tentukan kebutuhan minimum:
 
+> Operasional produksi (timeout, retry, connection pool, konkurensi, observability, deployment, kesiapan rilis) diatur lebih rinci di `08_PRODUCTION_OPERATIONS.md`. Bagian ini tetap ringkas untuk project kecil.
+
 - health check,
 - application logging,
 - error reporting,

@@ -19,7 +19,7 @@ Saat menerima link repository ini, lakukan seluruh langkah berikut sebelum memul
 1. Identifikasi owner, nama repository, branch, dan struktur repository dari link yang diberikan.
 2. Periksa file dan folder Markdown yang benar-benar tersedia. Jangan mengandalkan daftar file yang diingat atau inventaris statis.
 3. Baca README terlebih dahulu.
-4. Setelah README, **wajib** baca seluruh modul panduan di root. Jumlahnya 9 modul panduan lain (README sendiri adalah entry point, bukan modul yang dibaca ulang), sehingga total dokumen inti adalah 10 file. Daftar path persisnya ada di bagian 3.1. Ini cukup untuk memahami sistem kerja Starter Pack.
+4. Setelah README, **wajib** baca seluruh modul panduan di root. Jumlahnya 10 modul panduan lain (README sendiri adalah entry point, bukan modul yang dibaca ulang), sehingga total dokumen inti adalah 11 file. Daftar path persisnya ada di bagian 3.1. Ini cukup untuk memahami sistem kerja Starter Pack.
 5. **Jika Anda AI di web chat dengan konteks terbatas** (ChatGPT, Gemini, atau pembacaan yang sering terpotong), mulai dari `QUICKSTART.md` lebih dulu. File itu memuat aturan inti dalam bentuk ringkas dan tidak akan terpotong. Setelah itu baca modul lengkap satu per satu sesuai kebutuhan. Lihat bagian 3.1.1.
 6. `references/` dan `scripts/` adalah pendukung, bukan modul panduan. Saat onboarding cukup catat keberadaannya. Jangan menuntaskan keduanya lebih dulu, dan jangan menganggapnya hilang bila tidak dibaca.
 7. Catat nama file, fungsi, dan status pembacaannya agar tidak ada dokumen yang terlewat.
@@ -179,11 +179,11 @@ Untuk project yang sudah berjalan dan perlu dipindahkan ke chat, AI, platform, a
 
 Struktur repository aktual adalah sumber kebenaran. AI wajib menginventarisasi ulang isi repository saat onboarding dan tidak boleh mengarang file yang tidak tersedia.
 
-### 3.1 Daftar Lengkap File (14 file)
+### 3.1 Daftar Lengkap File (16 file)
 
 Daftar ini disediakan agar AI yang **tidak dapat melihat struktur direktori** (misalnya web chat yang hanya bisa membuka URL satu per satu) tetap tahu persis file apa yang ada dan di path mana. Gunakan daftar ini sebagai rujukan; tetap verifikasi keberadaannya bila punya akses repository.
 
-**10 modul panduan** (wajib dibaca saat onboarding) — semuanya di root repository:
+**11 modul panduan** (wajib dibaca saat onboarding) — semuanya di root repository:
 
 | No | Path persis | Peran |
 |---|---|---|
@@ -197,22 +197,26 @@ Daftar ini disediakan agar AI yang **tidak dapat melihat struktur direktori** (m
 | 7 | `05_PROJECT_MANAGEMENT.md` | Perencanaan, pelacakan, dan pengelolaan pekerjaan |
 | 8 | `06_AUTO_SETUP_TOOLS.md` | Evaluasi dan penyiapan tools dengan persetujuan pengguna |
 | 9 | `07_PROJECT_CONTINUITY.md` | Menjaga konteks, keputusan, dan kesinambungan project |
-| 10 | `PROJECT_MIGRATION_PROTOCOL.md` | Handover dan migrasi project antar lingkungan kerja |
+| 10 | `08_PRODUCTION_OPERATIONS.md` | Operasional produksi: deployment, jaringan, data, konkurensi, kapasitas, observability, kesiapan rilis |
+| 11 | `PROJECT_MIGRATION_PROTOCOL.md` | Handover dan migrasi project antar lingkungan kerja |
 
-**2 file referensi** (bacaan pendukung, bukan modul panduan):
+**3 file referensi** (bacaan pendukung, bukan modul panduan):
 
 | No | Path persis | Isi |
 |---|---|---|
-| 11 | `references/STDIO_MCP_DRIVER.md` | Salinan driver stdio dan contoh browser test plan |
-| 12 | `references/BROWSER_MCP_PROFILE.md` | Profil teknis Browser MCP |
+| 12 | `references/STDIO_MCP_DRIVER.md` | Salinan driver stdio dan contoh browser test plan |
+| 13 | `references/PRODUCTION_OPERATIONS_DETAIL.md` | Detail per stack untuk modul 08: contoh pipeline, SQL, probe, dan alert |
+| 14 | `references/BROWSER_MCP_PROFILE.md` | Profil teknis Browser MCP |
 
 **1 file skrip** (alat yang dieksekusi, bukan bacaan):
 
 | No | Path persis | Peran |
 |---|---|---|
-| 13 | `scripts/stdio_mcp_client.mjs` | Driver MCP stdio generik untuk memverifikasi server shadcn dan Ant Design |
+| 15 | `scripts/stdio_mcp_client.mjs` | Driver MCP stdio generik untuk memverifikasi server shadcn dan Ant Design |
 
-**Tidak ada file lain.** Jika AI tidak menemukan salah satu dari 14 path di atas, laporkan sebagai `NOT AVAILABLE` beserta metode akses yang dicoba. Jangan menyimpulkan seluruh repository kosong hanya karena satu cara akses gagal — coba jalur alternatif (halaman file GitHub, raw URL, atau GitHub API) sebelum menyimpulkan.
+**Folder `templates/`** (contoh konfigurasi, bukan modul panduan): `Dockerfile`, `Dockerfile.laravel`, `Dockerfile.php-apache`, `ci.yml`, `nginx.conf`, `RUNBOOK_TEMPLATE.md`, `docker/` (berisi `php-production.ini` dan `apache-deny.conf`), serta contoh file tersembunyi `.dockerignore` dan `.env.example`. File `.dockerignore` dan `.env.example` juga ada di sana. Rincian per template ada di `08_PRODUCTION_OPERATIONS.md` bagian 11. Jangan menganggap template sudah teruji pada mesin Anda.
+
+**Tidak ada file lain.** Jika AI tidak menemukan salah satu dari 16 path di atas, laporkan sebagai `NOT AVAILABLE` beserta metode akses yang dicoba. Jangan menyimpulkan seluruh repository kosong hanya karena satu cara akses gagal — coba jalur alternatif (halaman file GitHub, raw URL, atau GitHub API) sebelum menyimpulkan.
 
 **Catatan untuk akses web chat:** halaman direktori `github.com/<owner>/<repo>/tree/main` sering gagal diambil oleh fasilitas pembacaan web. Kegagalan itu **bukan** bukti file tidak ada. Gunakan URL raw langsung:
 
