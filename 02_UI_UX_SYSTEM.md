@@ -288,6 +288,9 @@ Daftar kandidat yang tercantum dalam sumber:
 - Vercel Composition Patterns: https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns
 - Vercel open Agent Skills CLI/ecosystem: https://github.com/vercel-labs/skills
 - Anti Slop (paket enam skill): https://github.com/miqdadbadjuber/anti-slop
+- Modern Web Guidance (CLI, 217 panduan web platform): https://developer.chrome.com/docs/modern-web-guidance
+- pstack (paket skill engineering, Cursor): https://github.com/cursor/plugins/tree/main/pstack
+- Matt Pocock Skills (grilling, tdd, domain modeling): https://github.com/mattpocock/skills
 
 Catatan komposisi: entri `Vercel React Best Practices`, `Vercel Composition Patterns`, dan `Vercel Web Design Guidelines` adalah tiga sub-skill dari satu paket `vercel-labs/agent-skills`, bukan tiga paket terpisah. Saat menghitung jumlah skill terpasang, hitung paketnya, bukan barisnya. Anti Slop juga satu paket berisi enam skill dengan alasan yang sama.
 

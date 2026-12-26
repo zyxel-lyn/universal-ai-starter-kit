@@ -179,7 +179,7 @@ Untuk project yang sudah berjalan dan perlu dipindahkan ke chat, AI, platform, a
 
 Struktur repository aktual adalah sumber kebenaran. AI wajib menginventarisasi ulang isi repository saat onboarding dan tidak boleh mengarang file yang tidak tersedia.
 
-### 3.1 Daftar Lengkap File (16 file)
+### 3.1 Daftar Lengkap File (17 file)
 
 Daftar ini disediakan agar AI yang **tidak dapat melihat struktur direktori** (misalnya web chat yang hanya bisa membuka URL satu per satu) tetap tahu persis file apa yang ada dan di path mana. Gunakan daftar ini sebagai rujukan; tetap verifikasi keberadaannya bila punya akses repository.
 
@@ -200,23 +200,24 @@ Daftar ini disediakan agar AI yang **tidak dapat melihat struktur direktori** (m
 | 10 | `08_PRODUCTION_OPERATIONS.md` | Operasional produksi: deployment, jaringan, data, konkurensi, kapasitas, observability, kesiapan rilis |
 | 11 | `PROJECT_MIGRATION_PROTOCOL.md` | Handover dan migrasi project antar lingkungan kerja |
 
-**3 file referensi** (bacaan pendukung, bukan modul panduan):
+**4 file referensi** (bacaan pendukung, bukan modul panduan):
 
 | No | Path persis | Isi |
 |---|---|---|
 | 12 | `references/STDIO_MCP_DRIVER.md` | Salinan driver stdio dan contoh browser test plan |
 | 13 | `references/PRODUCTION_OPERATIONS_DETAIL.md` | Detail per stack untuk modul 08: contoh pipeline, SQL, probe, dan alert |
 | 14 | `references/BROWSER_MCP_PROFILE.md` | Profil teknis Browser MCP |
+| 15 | `references/MODERN_WEB_GUIDANCE.md` | Panduan web platform modern: CLI on-demand untuk CSS/HTML/JS, Core Web Vitals, Baseline, keamanan web |
 
 **1 file skrip** (alat yang dieksekusi, bukan bacaan):
 
 | No | Path persis | Peran |
 |---|---|---|
-| 15 | `scripts/stdio_mcp_client.mjs` | Driver MCP stdio generik untuk memverifikasi server shadcn dan Ant Design |
+| 16 | `scripts/stdio_mcp_client.mjs` | Driver MCP stdio generik untuk memverifikasi server shadcn dan Ant Design |
 
 **Folder `templates/`** (contoh konfigurasi, bukan modul panduan): `Dockerfile`, `Dockerfile.laravel`, `Dockerfile.php-apache`, `ci.yml`, `nginx.conf`, `RUNBOOK_TEMPLATE.md`, `docker/` (berisi `php-production.ini` dan `apache-deny.conf`), serta contoh file tersembunyi `.dockerignore` dan `.env.example`. File `.dockerignore` dan `.env.example` juga ada di sana. Rincian per template ada di `08_PRODUCTION_OPERATIONS.md` bagian 11. Jangan menganggap template sudah teruji pada mesin Anda.
 
-**Tidak ada file lain.** Jika AI tidak menemukan salah satu dari 16 path di atas, laporkan sebagai `NOT AVAILABLE` beserta metode akses yang dicoba. Jangan menyimpulkan seluruh repository kosong hanya karena satu cara akses gagal — coba jalur alternatif (halaman file GitHub, raw URL, atau GitHub API) sebelum menyimpulkan.
+**Tidak ada file lain.** Jika AI tidak menemukan salah satu dari 17 path di atas, laporkan sebagai `NOT AVAILABLE` beserta metode akses yang dicoba. Jangan menyimpulkan seluruh repository kosong hanya karena satu cara akses gagal — coba jalur alternatif (halaman file GitHub, raw URL, atau GitHub API) sebelum menyimpulkan.
 
 **Catatan untuk akses web chat:** halaman direktori `github.com/<owner>/<repo>/tree/main` sering gagal diambil oleh fasilitas pembacaan web. Kegagalan itu **bukan** bukti file tidak ada. Gunakan URL raw langsung:
 

@@ -243,6 +243,7 @@ Modul ada di repository. Buka hanya yang relevan.
 | Melanjutkan project, checkpoint, handover | `07_PROJECT_CONTINUITY.md` |
 | Masuk produksi, deploy, atau rilis | `08_PRODUCTION_OPERATIONS.md` |
 | Pindah project ke AI/workspace lain | `PROJECT_MIGRATION_PROTOCOL.md` |
+| CSS/HTML/JS klien, Core Web Vitals, fitur platform modern | `references/MODERN_WEB_GUIDANCE.md` |
 
 Aturan dasar lengkap dan routing: `MASTER_BOOTSTRAP.md`.
 

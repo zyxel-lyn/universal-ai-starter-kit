@@ -906,16 +906,55 @@ Perlakukan sebagai migrasi:
 
 ## 17. Referensi Pendukung
 
-Dua bagian rujukan dipisahkan dari modul ini agar tetap ringkas saat dibaca di awal sesi:
+Bagian rujukan dipisahkan dari modul ini agar tetap ringkas saat dibaca di awal sesi:
 
 | File | Isi | Baca ketika |
 |---|---|---|
 | `references/STDIO_MCP_DRIVER.md` | Salinan driver MCP stdio generik dan contoh browser test plan | Memverifikasi server MCP lewat terminal, atau menyusun test plan browser |
 | `references/BROWSER_MCP_PROFILE.md` | Profil teknis Browser MCP | Tugas membutuhkan Chrome asli pada mesin pengguna |
+| `references/MODERN_WEB_GUIDANCE.md` | CLI panduan web platform modern: 217 panduan, Core Web Vitals, Baseline, keamanan web | Pekerjaan menyentuh CSS/HTML/JS klien, performa, atau aksesibilitas web |
 
 Driver yang dibahas di referensi tersebut **sudah ada sebagai file nyata**: `scripts/stdio_mcp_client.mjs`. Jangan membuat ulang. Bagian kode di referensi adalah salinan untuk audit isi.
 
 Kedua command verifikasi pada Step 1 dan Step 2 memakai driver itu dan sudah diuji jalan pada Windows. Catatan kompatibilitasnya ada di `references/STDIO_MCP_DRIVER.md` bagian A.
+
+### 17.1 Alat eksternal yang direkomendasikan
+
+Tiga sumber di bawah menutup celah yang tidak dibahas modul inti. Statusnya berbeda, jadi jangan
+memperlakukan ketiganya sama.
+
+**Modern Web Guidance** - GoogleChrome, Apache-2.0, paket npm `modern-web-guidance`.
+
+- Jalan di semua runtime: hanya butuh Node.js >= 22 dan `npx`.
+- Dipanggil on-demand, bukan dipasang permanen.
+- Menutup: Core Web Vitals, Baseline browser support, pola platform modern, keamanan web.
+- Cara pakai lengkap ada di `references/MODERN_WEB_GUIDANCE.md`.
+
+```bash
+npx -y modern-web-guidance@latest search "light dismiss dialog"
+npx -y modern-web-guidance@latest retrieve "light-dismiss-a-dialog"
+```
+
+**Matt Pocock Skills** - MIT, `github.com/mattpocock/skills`.
+
+- Paket skill agent, dipasang per-agent (Claude Code, Codex, Copilot, Gemini CLI, Cursor, dll).
+- Teknik grilling-nya sudah diserap ke `01_PRODUCT_DISCOVERY.md` bagian 6.4 sebagai aturan
+  mandiri, sehingga tetap berlaku walau skill-nya tidak dipasang. Itu cara yang dianjurkan.
+- Skill lain yang layak dipertimbangkan bila runtime mendukung: `tdd` (red-green-refactor),
+  `diagnosing-bugs` (debugging bergerbang fase), `improve-codebase-architecture` (survei peluang
+  pendalaman modul), `grill-with-docs` (grilling yang sekaligus membangun `GLOSSARY.md` dan ADR).
+
+**pstack** - MIT, `github.com/cursor/plugins/tree/main/pstack`.
+
+- Perangkat engineering lengkap: 22 playbook (investigasi, bug fix, perf, refactor, shipping,
+  autonomous run) plus skill pendukung (`interrogate`, `tdd`, `unslop`, `architect`).
+- Terikat ekosistem. Perintahnya bergaya slash command Cursor/Claude Code dan sebagian playbook
+  membutuhkan fitur khusus Cursor. Tidak berjalan di web chat, dan tidak berjalan di Hermes tanpa
+  adaptasi.
+- Karena itu statusnya rujukan konsep, bukan instalasi wajib. Yang bisa diambil tanpa memasang
+  apa pun: disiplin "reproduce first, then fix and verify" pada bug fix, dan pemisahan playbook
+  per jenis tugas.
+- Jangan menjanjikan pstack bisa dipakai sebelum runtime target benar-benar mendukungnya.
 
 ---
 

@@ -276,14 +276,83 @@ Tanyakan Local atau GitHub jika lokasinya belum diketahui. Jangan mengasumsikan 
 
 **Lokasi bukan izin.** Setelah path atau URL diketahui, minta izin eksplisit untuk pemeriksaan read-only sebelum membaca atau menelusuri isi project. Izin read-only berbeda dari izin mengubah file. Perubahan, penghapusan, instalasi, commit, push, deployment, dan tindakan berisiko tetap membutuhkan otorisasi tersendiri sesuai MASTER. Jika izin pemeriksaan belum diberikan, lanjutkan discovery menggunakan informasi yang disampaikan client tanpa mengakses project.
 
-## 6.4 Ritme pertanyaan
+## 6.4 Ritme pertanyaan — Frontier, bukan satu per satu
 
-- Default: satu pertanyaan fokus per giliran.
-- Ajukan pertanyaan lanjutan berdasarkan jawaban terakhir, bukan berdasarkan daftar kaku.
-- Dua atau tiga pertanyaan boleh digabung bila sangat berkaitan, singkat, dan tidak membebani client.
-- Dahulukan pertanyaan yang memengaruhi tujuan, scope, pengguna, alur utama, lokasi, akses, atau risiko.
-- Tunda pertanyaan UI, teknologi, dan detail implementasi sampai relevan dengan gate aktif.
-- Jika jawaban belum cukup jelas, minta klarifikasi spesifik. Jangan mengisi kekosongan dengan asumsi tersembunyi.
+Discovery yang baik bukan berarti menanyakan satu hal per giliran tanpa rencana. Itu bisa berlangsung
+belasan giliran dan tetap melewatkan cabang yang penting.
+
+Kelola discovery sebagai **pohon keputusan**:
+
+- Setiap keputusan bercabang menjadi keputusan lain yang bergantung padanya.
+- **Frontier** adalah himpunan keputusan yang prasyaratnya sudah selesai, yaitu pertanyaan yang bisa
+  ditanyakan **sekarang** tanpa menebak jawaban yang belum didengar.
+- Tanyakan seluruh frontier dalam satu ronde. Nomori setiap pertanyaan, dan sertakan usulan jawaban
+  Anda.
+- Tunggu jawaban pengguna sebelum ronde berikutnya. Jawaban menggeser frontier ke luar dan membuka
+  pertanyaan yang tadi terkunci.
+- Pertanyaan yang jawabannya bergantung pada pertanyaan lain **yang masih terbuka di ronde ini**
+  masuk ronde berikutnya, bukan ronde ini.
+
+Format satu ronde:
+
+```text
+Q1 — <pertanyaan>
+    Usulan: <jawaban yang Anda rekomendasikan, dengan alasan satu baris>
+
+Q2 — <pertanyaan>
+    Usulan: <...>
+```
+
+Rumuskan pertanyaan sehingga menjawab "ya" berarti menerima usulan Anda. Ini memangkas waktu tanpa
+menghilangkan hak pengguna untuk menyimpang.
+
+### 6.4.1 Mencari fakta bukan tugas pengguna
+
+**Fakta dicari AI, keputusan diambil pengguna.**
+
+- Jika sebuah pertanyaan frontier butuh fakta dari lingkungan (isi file, isi repository, konfigurasi,
+  status runtime, versi dependency), **cari sendiri**. Jangan menanyakan kepada pengguna hal yang bisa
+  Anda periksa.
+- Jika Anda tidak punya akses untuk memeriksanya, katakan batasnya secara spesifik, lalu tanyakan.
+- Yang tetap milik pengguna: tujuan, prioritas, toleransi risiko, preferensi visual, dan keputusan
+  yang menyangkut uang atau reputasi mereka.
+
+Kesalahan paling umum adalah menanyakan "database apa yang dipakai?" padahal jawabannya ada di
+`package.json`. Itu memindahkan pekerjaan Anda ke pengguna.
+
+### 6.4.2 Kapan discovery selesai
+
+Discovery selesai ketika **frontier kosong**:
+
+- setiap cabang pohon keputusan sudah dikunjungi,
+- setiap fakta yang dibutuhkan sudah dicari,
+- tidak ada yang diam-diam diasumsikan.
+
+Jangan mulai implementasi sebelum pengguna mengonfirmasi bahwa pemahaman sudah sama. Frontier kosong
+adalah syarat yang bisa diperiksa, bukan perasaan "sepertinya sudah cukup".
+
+### 6.4.3 Grilling untuk pekerjaan berisiko
+
+Untuk pekerjaan yang mahal jika salah (migrasi data, pembayaran, otorisasi, integrasi pihak ketiga,
+atau apa pun yang menyentuh data pengguna), lakukan sesi grilling lebih dalam:
+
+- kejar setiap cabang sampai tuntas, bukan berhenti di gate A-I,
+- untuk setiap asumsi yang Anda buat, ubah menjadi pertanyaan,
+- sebutkan apa yang **tidak** akan ditangani, agar pengguna bisa menolak lebih awal.
+
+### 6.4.4 Prioritas isi pertanyaan
+
+Frontier menentukan **kapan** bertanya; ini menentukan **apa** yang didahulukan:
+
+- Dahulukan yang memengaruhi tujuan, scope, pengguna, alur utama, lokasi, akses, atau risiko.
+- Tunda pertanyaan UI, teknologi, dan detail implementasi sampai gate-nya aktif.
+- Dua atau tiga pertanyaan sangat berkaitan boleh berada di ronde yang sama; itu memang maksud frontier.
+- Jika jawaban belum jelas, minta klarifikasi spesifik. Jangan mengisi kekosongan dengan asumsi tersembunyi.
+
+**Catatan tentang "satu pertanyaan per giliran".** Aturan itu berlaku untuk pekerjaan lanjutan dan
+percakapan santai, **bukan** untuk discovery. Pada discovery, satu per satu tanpa rencana pohon akan
+memakan belasan giliran dan tetap melewatkan cabang. Gunakan frontier: tanyakan yang memang siap
+dijawab sekarang, tunggu, lalu hitung ulang.
 
 ## 6.5 Contoh alur percakapan
 
