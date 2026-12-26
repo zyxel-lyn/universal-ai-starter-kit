@@ -205,7 +205,7 @@ authorization header ke log, laporan, atau chat.
 
 ---
 
-## 6.4 Artefak Project — Bukan File Repository
+### 6.4 Artefak Project — Bukan File Repository
 
 Beberapa nama file yang sering disebut di Starter Pack **tidak ada** di repository. Itu normal:
 file berikut dibuat per project, di folder project, bukan di Starter Pack.

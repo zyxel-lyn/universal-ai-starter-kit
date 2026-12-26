@@ -40,6 +40,9 @@ Tanda pembacaan Anda terpotong:
 
 - Ada penanda `...`, `[...]`, `truncated`, atau `omitted` di tengah teks.
 - Jumlah baris yang Anda terima **lebih sedikit** dari yang dilaporkan GitHub pada file yang sama.
+  Ini bisa berarti pembacaan terpotong, atau pembaca menyajikan **versi cache lama**. Bedakan dengan
+  mencocokkan angka yang Anda terima ke riwayat commit file itu, lalu baca ulang dengan penanda
+  `?cb=` pada URL raw (lihat bagian 2).
 - Dokumen berhenti mendadak di tengah kalimat, tabel, atau blok kode.
 - Ada lompatan nomor section (misalnya dari `## 3` langsung ke `## 5`).
 
@@ -143,7 +146,7 @@ Untuk kondisi itu, ganti langkah membaca dengan instruksi berikut:
 > Ini adalah Universal AI Development Starter Pack: https://github.com/zyxel-lyn/universal-ai-starter-kit
 >
 > Mulai dengan membaca file ini sampai selesai:
-> https://raw.githubusercontent.com/zyxel-lyn/universal-ai-starter-kit/main/QUICKSTART.md
+> https://raw.githubusercontent.com/zyxel-lyn/universal-ai-starter-kit/main/QUICKSTART.md?cb=20261226
 >
 > File itu memuat aturan inti, status yang wajib dipakai, alur kerja, pagar izin, dan kapan membuka
 > modul lengkap. Untuk sesi onboarding ini, cukup file itu.
@@ -160,6 +163,26 @@ Untuk kondisi itu, ganti langkah membaca dengan instruksi berikut:
 
 Modul lengkap tetap dibuka satu per satu ketika pekerjaan membutuhkannya, sesuai tabel di
 `QUICKSTART.md` bagian 7.
+
+#### Kenapa URL raw perlu penanda cache `?cb=`
+
+Pembaca raw di web chat bisa menyajikan **versi cache lama**, bukan isi repository sekarang. Bedanya
+tidak kelihatan: tidak ada tanda potong, dokumen tampak utuh sampai penutup, tetapi jumlah barisnya
+lebih sedikit dari metadata GitHub.
+
+Terukur pada uji 26 Desember 2026: tiga sesi ChatGPT menerima 258 baris QUICKSTART sementara GitHub
+melaporkan 295. Selisih 37 baris itu bukan pemotongan. Angka 258 persis sama dengan commit `d7c5210`,
+versi lama dari beberapa hari sebelumnya, sehingga aturan yang ditambahkan sesudahnya tidak terbaca
+sama sekali.
+
+Tambahkan `?cb=<nilai-unik>` pada URL raw di atas. Server raw mengabaikan query string, jadi
+nilainya tidak harus commit hash yang benar: ia hanya penanda yang membuat pembaca menganggap URL
+itu baru dan mengambil ulang. Ganti nilainya setiap kali ada perubahan (commit hash terbaru atau
+tanggal). Yang penting: jangan biarkan URL tanpa `?cb=` saat memberi instruksi ke web chat.
+
+Cara kedua yang tidak bergantung pada cache: minta AI membandingkan jumlah baris yang diterima
+dengan metadata GitHub. Jika angkanya tidak cocok, ulangi lewat URL berbeda, misalnya halaman file
+GitHub atau GitHub API.
 
 ### Jika AI benar-benar tidak dapat mengakses repository
 
