@@ -254,6 +254,40 @@ Perbedaan keduanya: `scripts/` adalah alat yang dijalankan, `references/` adalah
 
 Daftar path lengkap, peran, dan cara mengaksesnya sudah ada di bagian 3.1 di atas.
 
+### 3.3 Markdown atau GitHub Issue?
+
+**Markdown di repository tetap satu-satunya sumber kebenaran.** Jangan memindahkan modul ke GitHub
+Issue.
+
+Alasannya struktural, bukan soal ukuran:
+
+- **Issue tidak punya path.** Seluruh bagian 3.1, semua rujukan silang antar modul, dan folder
+  `references/` kehilangan arti karena Issue tidak bisa dirujuk sebagai `references/X.md`.
+- **Issue tidak terikat commit.** Modul di repository punya versi yang bisa dibuktikan. Issue bisa
+  diedit kapan pun tanpa jejak versi, sehingga tidak ada cara memastikan dokumen mana yang sedang
+  dibaca.
+- **Issue tidak punya URL raw.** Kemampuan AI di web chat membaca dokumen ini bergantung pada URL
+  `raw.githubusercontent.com` (lihat catatan akses web chat di bagian 3.1). Issue tidak menyediakan
+  jalur itu.
+- **`scripts/` tidak mungkin jadi Issue.** Folder itu berisi file yang dieksekusi.
+
+GitHub Issue dipakai untuk hal yang memang dirancang untuknya, sebagai pelengkap:
+
+| Kebutuhan | Tempat |
+|---|---|
+| Isi panduan, standar, dan aturan | Markdown di repository |
+| Rencana perubahan pack | GitHub Issue berlabel `roadmap` |
+| Laporan AI gagal membaca atau menemukan file | GitHub Issue berlabel `bug` |
+| Diskusi usulan alat baru | GitHub Issue |
+
+**Aturan untuk AI:** jika USER meminta sebuah panduan atau standar dibuat sebagai GitHub Issue,
+jangan langsung mengerjakannya. Jelaskan perbedaan di atas satu kali, sebutkan bahwa Markdown di
+repository yang direkomendasikan, lalu tanyakan pilihannya. Hormati keputusan akhir USER.
+
+Catatan: batas panjang body GitHub Issue adalah 65.536 karakter. Modul terbesar dalam pack ini
+(`06_AUTO_SETUP_TOOLS.md`) sudah 68% dari batas itu, sehingga satu tambahan besar berikutnya tidak
+akan muat di Issue, sementara file Markdown bisa terus bertumbuh atau dipecah.
+
 ---
 
 ## 4. Prinsip Kerja
