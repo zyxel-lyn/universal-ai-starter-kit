@@ -105,7 +105,7 @@ Pakai `list` hanya untuk audit luas atau saat `search` benar-benar tidak menemuk
 
 ## 4. Hasil uji nyata
 
-Diuji pada Windows, Node 22, tanggal 21 Nov 2026:
+Diuji pada Windows, Node v26.15.1, tanggal 26 Desember 2026 (paket mensyaratkan Node >= 22):
 
 | Uji | Perintah | Hasil |
 |---|---|---|

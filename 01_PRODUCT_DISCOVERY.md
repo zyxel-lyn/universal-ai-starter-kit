@@ -296,12 +296,18 @@ Kelola discovery sebagai **pohon keputusan**:
 Format satu ronde:
 
 ```text
-Q1 — <pertanyaan>
-    Usulan: <jawaban yang Anda rekomendasikan, dengan alasan satu baris>
+Q1 — <judul pertanyaan>: <isi pertanyaan, boleh lebih dari satu paragraf,
+     boleh memuat beberapa opsi>
 
-Q2 — <pertanyaan>
-    Usulan: <...>
+Usulan: <jawaban yang Anda rekomendasikan, satu paragraf pendek>
+
+Q2 — <judul pertanyaan>: <isi pertanyaan>
+
+Usulan: <...>
 ```
+
+Judul membuat ronde bisa dipindai dan dijawab sebagian ("Q1 dan Q3 setuju, Q2 jangan"). Ini penting
+saat ronde berisi lima pertanyaan atau lebih.
 
 Rumuskan pertanyaan sehingga menjawab "ya" berarti menerima usulan Anda. Ini memangkas waktu tanpa
 menghilangkan hak pengguna untuk menyimpang.
@@ -313,6 +319,10 @@ menghilangkan hak pengguna untuk menyimpang.
 - Jika sebuah pertanyaan frontier butuh fakta dari lingkungan (isi file, isi repository, konfigurasi,
   status runtime, versi dependency), **cari sendiri**. Jangan menanyakan kepada pengguna hal yang bisa
   Anda periksa.
+- Jika runtime Anda punya sub-agent, kirim pencarian fakta ke **sub-agent dengan konteks bersih**.
+  Alasannya praktis: membaca sepuluh file di percakapan utama menghabiskan konteks yang seharusnya
+  dipakai untuk diskusi dengan pengguna, dan hasil pencarian bercampur dengan obrolan. Sub-agent
+  mengembalikan kesimpulan, bukan tumpukan isi file.
 - Jika Anda tidak punya akses untuk memeriksanya, katakan batasnya secara spesifik, lalu tanyakan.
 - Yang tetap milik pengguna: tujuan, prioritas, toleransi risiko, preferensi visual, dan keputusan
   yang menyangkut uang atau reputasi mereka.
@@ -353,6 +363,15 @@ Frontier menentukan **kapan** bertanya; ini menentukan **apa** yang didahulukan:
 percakapan santai, **bukan** untuk discovery. Pada discovery, satu per satu tanpa rencana pohon akan
 memakan belasan giliran dan tetap melewatkan cabang. Gunakan frontier: tanyakan yang memang siap
 dijawab sekarang, tunggu, lalu hitung ulang.
+
+### 6.4.5 Asal teknik ini
+
+Bagian 6.4 dan 6.4.1 sampai 6.4.2 mengadaptasi skill `grilling` dari
+`github.com/mattpocock/skills` (MIT): pohon keputusan, frontier per ronde, fakta dicari AI, selesai
+saat frontier kosong. Bagian 6.4.3 dan 6.4.4 adalah tambahan pack ini, bukan bagian dari skill asal.
+
+Diserap sebagai aturan tertulis, bukan sebagai dependensi. Pack ini tidak memerlukan skill tersebut
+terpasang, dan aturan di atas tetap berlaku walau skill-nya tidak ada.
 
 ## 6.5 Contoh alur percakapan
 

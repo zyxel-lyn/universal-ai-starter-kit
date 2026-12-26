@@ -944,13 +944,19 @@ npx -y modern-web-guidance@latest retrieve "light-dismiss-a-dialog"
   `diagnosing-bugs` (debugging bergerbang fase), `improve-codebase-architecture` (survei peluang
   pendalaman modul), `grill-with-docs` (grilling yang sekaligus membangun `GLOSSARY.md` dan ADR).
 
-**pstack** - MIT, `github.com/cursor/plugins/tree/main/pstack`.
+**pstack** - karya poteto (Cursor), MIT, `github.com/cursor/plugins/tree/main/pstack`.
 
-- Perangkat engineering lengkap: 22 playbook (investigasi, bug fix, perf, refactor, shipping,
-  autonomous run) plus skill pendukung (`interrogate`, `tdd`, `unslop`, `architect`).
-- Terikat ekosistem. Perintahnya bergaya slash command Cursor/Claude Code dan sebagian playbook
-  membutuhkan fitur khusus Cursor. Tidak berjalan di web chat, dan tidak berjalan di Hermes tanpa
-  adaptasi.
+- Perangkat engineering lengkap: 22 playbook (investigation, bug fix, perf, hillclimb, runtime
+  forensics, feature, refactoring, prototype, visual parity, eval, shipping, autonomous run, dll)
+  plus skill pendukung (`interrogate`, `tdd`, `unslop`, `architect`, `setup-pstack`, `poteto-help`).
+- Pemasangan resmi: `/add-plugin pstack` di Cursor, atau marketplace plugin di Claude Code
+  (`/plugin marketplace add cursor/plugins` lalu `/plugin install pstack@cursor-plugins`).
+- Tetap terikat ekosistem: butuh runtime dengan dukungan slash command dan plugin. Tidak berjalan
+  di web chat, dan tidak berjalan di Hermes tanpa adaptasi. Sebagian langkah juga menyebut fitur
+  khusus Cursor (bugbot, automations) yang di Claude Code dilewati.
+- By default pstack mengarahkan pekerjaan ke model frontier berbayar (kelas Opus) dengan beberapa
+  panel model. Bagi pengguna web chat atau Hermes, ini berarti biaya dan ketersediaan model, bukan
+  sekadar pemasangan.
 - Karena itu statusnya rujukan konsep, bukan instalasi wajib. Yang bisa diambil tanpa memasang
   apa pun: disiplin "reproduce first, then fix and verify" pada bug fix, dan pemisahan playbook
   per jenis tugas.
