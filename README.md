@@ -181,8 +181,29 @@ itu baru dan mengambil ulang. Ganti nilainya setiap kali ada perubahan (commit h
 tanggal). Yang penting: jangan biarkan URL tanpa `?cb=` saat memberi instruksi ke web chat.
 
 Cara kedua yang tidak bergantung pada cache: minta AI membandingkan jumlah baris yang diterima
-dengan metadata GitHub. Jika angkanya tidak cocok, ulangi lewat URL berbeda, misalnya halaman file
-GitHub atau GitHub API.
+dengan metadata GitHub. Jika angkanya tidak cocok, ulangi lewat URL berbeda.
+
+#### Kalau `?cb=` tetap tidak menembus
+
+Terukur pada uji 27 Desember 2026: sebuah sesi ChatGPT masih menerima dokumen lama walau URL
+onboarding sudah memakai `?cb=`. Buktinya nomor baris: laporan itu menyebut bagian 8 dimulai di
+baris 232, persis versi lama, sedangkan di dokumen sekarang bagian 8 ada di baris 267.
+
+Ganti URL-nya ke salah satu bentuk berikut. Tiga-tiganya sudah diperiksa mengembalikan 295 baris
+pada 27 Desember 2026:
+
+```text
+https://raw.githubusercontent.com/zyxel-lyn/universal-ai-starter-kit/5d77292/QUICKSTART.md
+https://github.com/zyxel-lyn/universal-ai-starter-kit/raw/refs/heads/main/QUICKSTART.md
+https://cdn.jsdelivr.net/gh/zyxel-lyn/universal-ai-starter-kit@main/QUICKSTART.md
+```
+
+Bentuk pertama memakai commit hash di **path**, bukan query string, sehingga alamatnya benar-benar
+berbeda. Ganti hash itu setiap ada perubahan dokumen; hash yang dipakai lebih baik yang terbaru.
+
+Cara memeriksa AI benar-benar mendapat dokumen sekarang: minta ia menyebutkan nomor baris salah satu
+bagian. Bagian 8 harus di baris 267, bagian 9 di baris 281. Kalau ia menyebut 232 dan 244, itu
+dokumen lama dan statusnya `PARTIAL READ`.
 
 ### Jika AI benar-benar tidak dapat mengakses repository
 
